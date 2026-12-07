@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/commun.css">
+    <link rel="stylesheet" href="css/activites.css">
+    <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+    <script src="js/commun.js"></script>
+    <script src="js/activites.js"></script>
+    <title>Activités · Jérémie Nsenda</title>
+</head>
+<body onload="init();">
+    <header>
+        <h1><a href="index.html">JN</a></h1>
+        <button class="menu-bouton" id="menu-bouton" onclick="ouvrirMenu();" aria-label="Ouvrir le menu" aria-expanded="false"><img src="media/icones/menu.svg" alt=""></button>
+        <nav id="menu">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="activites.html" class="actif">Activités</a></li>
+                <li><a href="competences.html">Compétences</a></li>
+                <li><a href="a-propos.html">À propos</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2 class="titre-page">Activités</h2>
+            <p class="intro">Pendant mon bachelier, je dois accomplir 60 heures d'activités en dehors des cours. Voici celles que j'ai réalisées et les heures valorisées pour chacune.</p>
+
+            <!-- Le total et la barre se calculent tout seuls à partir des data-heures des activités (compterHeures dans js/activites.js) -->
+            <div class="heures">
+                <img src="media/activites/sablier.svg" alt="" width="120">
+                <div>
+                    <p class="heures-nombre"><span id="total-heures">0</span> h <small>/ <span id="objectif-heures">60</span> h</small></p>
+                    <div class="barre"><div class="barre-remplie" id="barre-heures"></div></div>
+                    <p class="heures-note" id="note-heures"></p>
+                </div>
+            </div>
+
+            <div class="recherche">
+                <label for="recherche">Rechercher une activité</label>
+                <input type="text" id="recherche" list="liste-activites" placeholder="Nom de l'activité…" oninput="choisirActivite();" autocomplete="off">
+                <datalist id="liste-activites"></datalist>
+                <button class="bouton" onclick="toutAfficher();">Tout afficher</button>
+            </div>
+            <p class="compteur"><span id="nb-activites">0</span> activités</p>
+        </section>
+
+        <!--
+    ============ AJOUTER UNE ACTIVITÉ ============
+    1. Mets son image dans media/activites/ (une photo .jpg ou .webp marche aussi).
+    2. Copie un bloc <article class="activite"> ... </article> entier, colle-le en dessous des autres.
+    3. Change : data-nom, data-heures, l'image, le type, le titre, la description et les étiquettes.
+       data-heures="10" → 10 heures valorisées. Laisse data-heures="" tant que les heures ne sont pas confirmées.
+    4. Donne au pop-up un id unique : id="popup-monactivite"
+       et utilise le même id dans OnPopup('popup-monactivite') et OffPopup('popup-monactivite').
+    L'activité apparaît toute seule dans la liste de recherche et ses heures s'ajoutent au total.
+-->
+        <div class="activites">
+            <p id="aucune-activite" hidden>Aucune activité ne correspond à cette recherche.</p>
+
+            <article class="activite" data-nom="Tutorat" data-heures="10">
+                <div class="activite-image">
+                    <img src="media/activites/tutorat.svg" alt="Tutorat">
+                </div>
+                <div class="activite-contenu">
+                    <p class="activite-type">Tutorat · EPHEC · 2025 et 2026</p>
+                    <h3 class="activite-titre">Tutorat</h3>
+                    <p class="activite-heures"></p>
+                    <p class="activite-description">Tuteur en 2025 dans quatre matières de systèmes d'exploitation, de technologie des ordinateurs et de réseau, et à nouveau en 2026. Le tutorat est valorisé à 10 heures.</p>
+                    <ul class="etiquettes">
+                        <li>Systèmes d'exploitation · théorie</li>
+                        <li>Systèmes d'exploitation · pratique</li>
+                        <li>Technologie des ordinateurs · pratique</li>
+                        <li>Réseau · pratique</li>
+                    </ul>
+                    <div class="activite-liens">
+                    <button class="bouton plein" onclick="OnPopup('popup-tutorat')">En savoir plus</button>
+                    </div>
+                </div>
+                <dialog class="popup" id="popup-tutorat">
+                    <div class="popup-entete">
+                        <h3>Tutorat</h3>
+                        <button class="popup-fermer" onclick="OffPopup('popup-tutorat')" aria-label="Fermer"><img src="media/icones/fermer.svg" alt=""></button>
+                    </div>
+                    <div class="popup-corps">
+                        <h4>En 2025</h4>
+                        <p>J'ai été tuteur dans quatre matières :</p>
+                        <ul class="liste">
+                            <li>Systèmes d'exploitation · théorie</li>
+                            <li>Systèmes d'exploitation · pratique</li>
+                            <li>Technologie des ordinateurs · pratique</li>
+                            <li>Réseau · pratique</li>
+                        </ul>
+                        <h4>En 2026</h4>
+                        <p>Je continue le tutorat. Les matières seront ajoutées ici.</p>
+                        <h4>Valorisation</h4>
+                        <p>Le tutorat est valorisé à 10 heures dans mes 60 heures d'activités.</p>
+                        <h4>Ce que j'ai fait</h4>
+                        <p>Reprendre la matière avec les étudiants, les aider à comprendre la théorie et à refaire les exercices pratiques.</p>
+                        <h4>Ce que j'ai appris</h4>
+                        <p>Expliquer une même notion de plusieurs façons, jusqu'à ce que ça devienne clair pour l'autre.</p>
+                    </div>
+                </dialog>
+            </article>
+
+            <article class="activite" data-nom="Hackathon 2025" data-heures="10">
+                <div class="activite-image">
+                    <img src="media/activites/hackathon-2025.svg" alt="Hackathon 2025 : Robocop">
+                </div>
+                <div class="activite-contenu">
+                    <p class="activite-type">Hackathon · en équipe</p>
+                    <h3 class="activite-titre">Hackathon 2025</h3>
+                    <p class="activite-heures"></p>
+                    <p class="activite-description">Projet Robocop : réparer un robot et lui ajouter des fonctionnalités pour le rendre génial.</p>
+                    <ul class="etiquettes"><li>Robocop</li><li>Robotique</li><li>Réparation</li><li>Travail en équipe</li></ul>
+                    <div class="activite-liens">
+                    <button class="bouton plein" onclick="OnPopup('popup-hackathon-2025')">En savoir plus</button>
+                    </div>
+                </div>
+                <dialog class="popup" id="popup-hackathon-2025">
+                    <div class="popup-entete">
+                        <h3>Hackathon 2025</h3>
+                        <button class="popup-fermer" onclick="OffPopup('popup-hackathon-2025')" aria-label="Fermer"><img src="media/icones/fermer.svg" alt=""></button>
+                    </div>
+                    <div class="popup-corps">
+                        <h4>Contexte</h4>
+                        <p>Un hackathon, c'est un événement où des équipes ont peu de temps pour répondre à un défi avec une solution qui fonctionne.</p>
+                        <h4>Le projet : Robocop</h4>
+                        <p>Notre équipe avait un robot. Il fallait d'abord le réparer, puis lui ajouter des fonctionnalités pour qu'il devienne génial.</p>
+                        <h4>Ce que j'ai appris</h4>
+                        <p>Aller à l'essentiel, se répartir le travail et garder la tête froide quand le temps presse.</p>
+                    </div>
+                </dialog>
+            </article>
+
+            <article class="activite" data-nom="Hackathon 2026" data-heures="10">
+                <div class="activite-image">
+                    <img class="photo" src="media/activites/hackathon-2026-benito.jpg" alt="Benito, le hibou en peluche du projet GoldWin">
+                </div>
+                <div class="activite-contenu">
+                    <p class="activite-type">Hackathon · en équipe</p>
+                    <h3 class="activite-titre">Hackathon 2026</h3>
+                    <p class="activite-heures"></p>
+                    <p class="activite-description">Projet GoldWin : transformer Benito, un hibou en peluche, en « Duolingo » qui fait réviser l'anglais.</p>
+                    <ul class="etiquettes"><li>GoldWin</li><li>Capteurs</li><li>Électronique</li><li>Anglais</li><li>Travail en équipe</li></ul>
+                    <div class="activite-liens">
+                    <button class="bouton plein" onclick="OnPopup('popup-hackathon-2026')">En savoir plus</button>
+                    </div>
+                </div>
+                <dialog class="popup" id="popup-hackathon-2026">
+                    <div class="popup-entete">
+                        <h3>Hackathon 2026</h3>
+                        <button class="popup-fermer" onclick="OffPopup('popup-hackathon-2026')" aria-label="Fermer"><img src="media/icones/fermer.svg" alt=""></button>
+                    </div>
+                    <div class="popup-corps">
+                        <h4>Contexte</h4>
+                        <p>Ma deuxième participation au hackathon, un an après la première.</p>
+                        <h4>Le projet : GoldWin</h4>
+                        <p>Notre équipe avait un hibou en peluche, que nous avons appelé Benito. Le défi : le transformer en « Duolingo » pour faire réviser l'anglais aux gens. Nous lui avons ajouté des capteurs pour qu'il puisse réagir et interroger.</p>
+                        <img class="popup-photo photo" src="media/activites/hackathon-2026-equipe.jpg" alt="L'équipe du hackathon 2026 avec Benito">
+                        <h4>Ce que j'ai appris</h4>
+                        <p>Mieux m'organiser dès le début et voir le chemin parcouru depuis 2025.</p>
+                    </div>
+                </dialog>
+            </article>
+
+            <article class="activite" data-nom="Bénévolat au Repair Café" data-heures="10">
+                <div class="activite-image">
+                    <img src="media/activites/repair-cafe.svg" alt="Repair Café">
+                </div>
+                <div class="activite-contenu">
+                    <p class="activite-type">Bénévolat · depuis septembre 2025</p>
+                    <h3 class="activite-titre">Bénévolat au Repair Café</h3>
+                    <p class="activite-heures"></p>
+                    <p class="activite-description">Bénévole en diagnostic et conseil depuis septembre 2025 : trouver la panne de petits appareils électroniques et expliquer la solution aux visiteurs. 10 heures sont valorisées.</p>
+                    <ul class="etiquettes"><li>Bénévolat</li><li>Diagnostic</li><li>Électronique</li><li>Réparation</li></ul>
+                    <div class="activite-liens">
+                    <button class="bouton plein" onclick="OnPopup('popup-repair')">En savoir plus</button>
+                    </div>
+                </div>
+                <dialog class="popup" id="popup-repair">
+                    <div class="popup-entete">
+                        <h3>Bénévolat au Repair Café</h3>
+                        <button class="popup-fermer" onclick="OffPopup('popup-repair')" aria-label="Fermer"><img src="media/icones/fermer.svg" alt=""></button>
+                    </div>
+                    <div class="popup-corps">
+                        <h4>Contexte</h4>
+                        <p>Les Repair Cafés sont des ateliers où l'on répare ensemble des objets du quotidien. J'y suis bénévole depuis septembre 2025.</p>
+                        <h4>Ce que j'ai fait</h4>
+                        <p>Diagnostiquer les pannes de petits appareils électroniques et expliquer les solutions aux visiteurs, en langage simple.</p>
+                        <h4>Ce que j'ai appris</h4>
+                        <p>Expliquer simplement une panne technique à quelqu'un qui n'est pas du métier.</p>
+                        <h4>Valorisation</h4>
+                        <p>Même si j'y suis depuis septembre 2025, seules 10 heures sont valorisées dans mes 60 heures d'activités.</p>
+                    </div>
+                </dialog>
+            </article>
+            <article class="activite" data-nom="Jobs étudiants" data-heures="10">
+                <div class="activite-image">
+                    <img src="media/activites/job-etudiant.svg" alt="Jobs étudiants">
+                </div>
+                <div class="activite-contenu">
+                    <p class="activite-type">Travail étudiant</p>
+                    <h3 class="activite-titre">Jobs étudiants</h3>
+                    <p class="activite-heures"></p>
+                    <p class="activite-description">Des jobs étudiants à l'EPHEC : représentant aux salons SIEP, Let's Fix IT et assistant catering aux défenses de TFE. 10 heures sont valorisées.</p>
+                    <ul class="etiquettes"><li>Salons SIEP</li><li>Let's Fix IT</li><li>Défenses de TFE</li><li>Accueil</li><li>Travail en équipe</li></ul>
+                    <div class="activite-liens">
+                    <button class="bouton plein" onclick="OnPopup('popup-job')">En savoir plus</button>
+                    </div>
+                </div>
+                <dialog class="popup" id="popup-job">
+                    <div class="popup-entete">
+                        <h3>Jobs étudiants</h3>
+                        <button class="popup-fermer" onclick="OffPopup('popup-job')" aria-label="Fermer"><img src="media/icones/fermer.svg" alt=""></button>
+                    </div>
+                    <div class="popup-corps">
+                        <h4>Représentant aux salons SIEP (depuis février 2026)</h4>
+                        <p>Pour le département Technologies de l'Informatique, aux salons de Namur, Charleroi et Bruxelles : accueillir les visiteurs et présenter la formation aux futurs étudiants et à leurs parents.</p>
+                        <h4>Let's Fix IT</h4>
+                        <p>Un événement sur l'informatique organisé par l'école.</p>
+                        <h4>Assistant catering aux défenses de TFE (juin 2026)</h4>
+                        <p>À l'EPHEC, à Louvain-la-Neuve : mise en place du buffet, service des boissons et des collations aux invités, réapprovisionnement, débarrassage et remise en ordre des salles.</p>
+                        <h4>Mes autres jobs étudiants</h4>
+                        <ul class="liste">
+                            <li>Jobiste en événementiel chez XtraVia, depuis octobre 2026 : plonge et logistique sur des événements à Bruxelles.</li>
+                            <li>Manutentionnaire en intérim chez DaJobs, en septembre 2026.</li>
+                        </ul>
+                        <h4>Ce que j'ai appris</h4>
+                        <p>Organiser mon temps entre les cours et le travail, et être fiable quand on compte sur moi.</p>
+                        <h4>Valorisation</h4>
+                        <p>10 heures sont valorisées dans mes 60 heures d'activités.</p>
+                    </div>
+                </dialog>
+            </article>
+            <article class="activite" data-nom="ADÉE, représentant des étudiants" data-heures="10">
+                <div class="activite-image">
+                    <img src="media/activites/adee-logo.png" alt="Logo de l'ADÉE, Association des Étudiants de l'EPHEC">
+                </div>
+                <div class="activite-contenu">
+                    <p class="activite-type">Engagement étudiant · depuis septembre 2026</p>
+                    <h3 class="activite-titre">ADÉE, représentant des étudiants</h3>
+                    <p class="activite-heures"></p>
+                    <p class="activite-description">Élu à l'ADÉE, l'Association des Étudiants de l'EPHEC, comme représentant des étudiants.</p>
+                    <ul class="etiquettes"><li>Représentation</li><li>Écoute</li><li>Communication</li></ul>
+                    <div class="activite-liens">
+                    <button class="bouton plein" onclick="OnPopup('popup-adee')">En savoir plus</button>
+                    </div>
+                </div>
+                <dialog class="popup" id="popup-adee">
+                    <div class="popup-entete">
+                        <h3>ADÉE, représentant des étudiants</h3>
+                        <button class="popup-fermer" onclick="OffPopup('popup-adee')" aria-label="Fermer"><img src="media/icones/fermer.svg" alt=""></button>
+                    </div>
+                    <div class="popup-corps">
+                        <h4>Contexte</h4>
+                        <p>L'ADÉE est l'Association des Étudiants de l'EPHEC. J'en suis membre depuis septembre 2026, comme représentant des étudiants.</p>
+                        <h4>Ce que je fais</h4>
+                        <p>Relayer les questions et les demandes des étudiants, et participer aux réunions.</p>
+                        <h4>Ce que j'apprends</h4>
+                        <p>Écouter, parler au nom des autres et défendre une idée de façon constructive.</p>
+                        <h4>Valorisation</h4>
+                        <p>10 heures valorisables dans mes 60 heures d'activités.</p>
+                    </div>
+                </dialog>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <span>© 2026 Jérémie Nsenda · Bac 3 Technologies de l'Informatique, EPHEC</span>
+        <a href="https://github.com/NSJ25">github.com/NSJ25</a>
+    </footer>
+</body>
+</html>

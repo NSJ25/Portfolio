@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/commun.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+    <script src="js/commun.js"></script>
+    <script src="js/contact.js"></script>
+    <title>Contact · Jérémie Nsenda</title>
+</head>
+<body onload="init();">
+    <header>
+        <h1><a href="index.html">JN</a></h1>
+        <button class="menu-bouton" id="menu-bouton" onclick="ouvrirMenu();" aria-label="Ouvrir le menu" aria-expanded="false"><img src="media/icones/menu.svg" alt=""></button>
+        <nav id="menu">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="activites.html">Activités</a></li>
+                <li><a href="competences.html">Compétences</a></li>
+                <li><a href="a-propos.html">À propos</a></li>
+                <li><a href="contact.html" class="actif">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="duo">
+            <div>
+                <h2 class="titre-page">Contact</h2>
+                <p class="intro">Une question, une proposition ? Écris-moi.</p>
+                <div class="contact-ligne">
+                    <img src="media/icones/mail.svg" alt="">
+                    <a href="mailto:j.nsenda@students.ephec.be">j.nsenda@students.ephec.be</a>
+                    <button class="bouton" onclick="copierMail();">Copier</button>
+                </div>
+                <div class="contact-ligne">
+                    <img src="media/icones/github.svg" alt="">
+                    <a href="https://github.com/NSJ25">github.com/NSJ25</a>
+                </div>
+            </div>
+            <img src="media/illustrations/boussole.svg" alt="">
+        </section>
+
+        <dialog class="popup" id="popup-copie">
+            <div class="popup-entete">
+                <h3>Adresse copiée</h3>
+                <button class="popup-fermer" onclick="OffPopup('popup-copie')" aria-label="Fermer"><img src="media/icones/fermer.svg" alt=""></button>
+            </div>
+            <div class="popup-corps">
+                <p>L'adresse j.nsenda@students.ephec.be est dans ton presse-papiers.</p>
+            </div>
+        </dialog>
+    </main>
+
+    <footer>
+        <span>© 2026 Jérémie Nsenda · Bac 3 Technologies de l'Informatique, EPHEC</span>
+        <a href="https://github.com/NSJ25">github.com/NSJ25</a>
+    </footer>
+</body>
+</html>

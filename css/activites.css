@@ -1,0 +1,234 @@
+/* =========================================================
+   Page Activités (activites.html)
+   ========================================================= */
+
+/* ---------- Compteur des 60 heures ---------- */
+
+.heures {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 32px;
+    border: 2px solid var(--noir);
+    background: var(--blanc);
+    padding: 32px;
+    margin-top: 32px;
+}
+
+.heures img {
+    width: 120px;
+}
+
+.heures-nombre {
+    font-family: "Archivo", sans-serif;
+    font-weight: 900;
+    font-size: clamp(44px, 7vw, 72px);
+    line-height: 1;
+    margin: 0;
+}
+
+.heures-nombre small {
+    font-size: 0.45em;
+    color: var(--gris);
+}
+
+.barre {
+    height: 16px;
+    border: 2px solid var(--noir);
+    background: var(--blanc);
+    margin: 16px 0 8px;
+}
+
+.barre-remplie {
+    height: 100%;
+    width: 0;
+    background: var(--noir);
+    transition: width 0.8s ease;
+}
+
+.heures-note {
+    margin: 0;
+    font-size: 15px;
+    color: var(--gris);
+}
+
+/* ---------- Recherche (datalist) ---------- */
+
+.recherche {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.recherche label {
+    display: block;
+    width: 100%;
+    font-weight: 500;
+}
+
+.recherche input {
+    flex: 1 1 320px;
+    min-width: 0;
+    min-height: 52px;
+    padding: 12px 16px;
+    font: 17px "Inter", sans-serif;
+    border: 2px solid var(--noir);
+    border-radius: 0;
+    background: var(--blanc);
+}
+
+.recherche input:focus {
+    outline: 3px solid var(--noir);
+    outline-offset: 2px;
+}
+
+.compteur {
+    color: var(--gris);
+    margin-top: 12px;
+}
+
+/* ---------- La carte commune à toutes les activités ---------- */
+
+.activites {
+    display: grid;
+    gap: 32px;
+    padding: 48px 0 64px;
+}
+
+.activite {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    border: var(--trait);
+    background: var(--blanc);
+}
+
+.activite[hidden] {
+    display: none;
+}
+
+.activite-image {
+    border-right: var(--trait);
+    background: var(--blanc) url("../media/fonds/points.svg");
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.activite-image img {
+    width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+}
+
+.activite-contenu {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.activite-type {
+    font-size: 14px;
+    color: var(--gris);
+    margin: 0;
+}
+
+.activite-titre {
+    font-size: clamp(24px, 3.4vw, 32px);
+}
+
+/* Les heures de chaque carte (remplies par compterHeures dans activites.js) */
+.activite-heures {
+    align-self: flex-start;
+    margin: 0;
+    padding: 4px 12px;
+    font-weight: 600;
+    background: var(--noir);
+    color: var(--blanc);
+}
+
+.activite-heures.a-completer {
+    background: var(--blanc);
+    color: var(--noir);
+    border: 1px dashed var(--noir);
+    font-style: italic;
+}
+
+.activite-description {
+    margin: 0;
+}
+
+.activite-liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto;
+}
+
+#aucune-activite {
+    border: var(--trait);
+    padding: 32px;
+    background: var(--blanc);
+}
+
+.popup-photo {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    border: var(--trait);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1024px) {
+    .activite {
+        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+
+    .activite-contenu {
+        padding: 28px;
+    }
+}
+
+@media (max-width: 760px) {
+    .heures {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding: 24px;
+    }
+
+    .heures img {
+        width: 80px;
+    }
+
+    .activites {
+        gap: 24px;
+        padding: 32px 0 48px;
+    }
+
+    .activite {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .activite-image {
+        border-right: none;
+        border-bottom: var(--trait);
+    }
+
+    .activite-image img {
+        max-height: 220px;
+    }
+
+    .activite-contenu {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .recherche .bouton,
+    .activite-liens .bouton {
+        width: 100%;
+    }
+}

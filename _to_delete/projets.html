@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+    <script src="js/script.js"></script>
+    <title>Projets · Jérémie Nsenda</title>
+</head>
+<body onload="init();">
+    <header>
+        <h1><a href="index.html">JN</a></h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="projets.html" class="actif">Projets</a></li>
+                <li><a href="competences.html">Compétences</a></li>
+                <li><a href="a-propos.html">À propos</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2 class="titre-page">Projets</h2>
+            <p class="intro">Choisis un projet dans la liste pour l'afficher, ou fais défiler pour tous les voir.</p>
+            <div class="recherche">
+                <label for="recherche">Rechercher un projet</label>
+                <input type="text" id="recherche" list="liste-projets" placeholder="Nom du projet…" oninput="choisirProjet();" autocomplete="off">
+                <datalist id="liste-projets"></datalist>
+                <button class="bouton" onclick="toutAfficher();">Tout afficher</button>
+            </div>
+            <p class="compteur"><span id="nb-projets">0</span> projets</p>
+        </section>
+
+        <!--
+    ============ AJOUTER UN PROJET ============
+    1. Mets son image dans media/projets/ (une photo .jpg ou .webp marche aussi).
+    2. Copie un bloc <article class="projet"> ... </article> entier, colle-le en dessous des autres.
+    3. Change : data-nom, l'image, le type, le titre, la description, les étiquettes et les liens.
+    4. Donne au pop-up un id unique : id="popup-monprojet"
+       et utilise le même id dans OnPopup('popup-monprojet') et OffPopup('popup-monprojet').
+    Le projet apparaît tout seul dans la liste de recherche (remplirListeProjets dans script.js).
+-->
+        <div class="projets">
+            <p id="aucun-projet" hidden>Aucun projet ne correspond à cette recherche.</p>
+
+            <article class="projet" data-nom="Station vocale Raspberry Pi 5">
+                <div class="projet-image">
+                    <img src="media/projets/station-vocale.svg" alt="Station vocale Raspberry Pi 5">
+                </div>
+                <div class="projet-contenu">
+                    <p class="projet-type">Projet d'intégration · en équipe</p>
+                    <h3 class="projet-titre">Station vocale Raspberry Pi 5</h3>
+                    <p class="projet-description">Une station qu'on interroge à la voix : elle écoute la question, l'envoie à un tuteur IA et lit la réponse à voix haute en l'affichant sur un écran.</p>
+                    <ul class="etiquettes"><li>Raspberry Pi 5</li><li>Python</li><li>Micro I2S</li><li>Écran LCD</li><li>Open WebUI</li><li>Tailscale</li></ul>
+                    <div class="projet-liens">
+                    <button class="bouton plein" onclick="OnPopup('popup-station')">En savoir plus</button>
+                    <a class="bouton" href="https://github.com/4B-cycle/T3042-projet-integration"><img src="media/icones/github.svg" alt=""> Code</a>
+                    </div>
+                </div>
+                <dialog class="popup" id="popup-station">
+                    <div class="popup-entete">
+                        <h3>Station vocale Raspberry Pi 5</h3>
+                        <button class="popup-fermer" onclick="OffPopup('popup-station')" aria-label="Fermer"><img src="media/icones/fermer.svg" alt=""></button>
+                    </div>
+                    <div class="popup-corps">
+                        <h4>Contexte</h4>
+                        <p>Projet d'intégration de Bac 3 : un agent IA tuteur pour le cours d'Électronique 1, réalisé en groupe.</p>
+                        <h4>Ce que j'ai fait</h4>
+                        <p>Je me suis occupé de la station physique : câblage du micro, du haut-parleur, de l'écran LCD, des boutons et de la LED, puis le programme qui relie le tout au tuteur IA. J'ai aussi pensé la station pour les personnes malvoyantes ou malentendantes.</p>
+                        <h4>Ce que j'ai appris</h4>
+                        <p>Faire dialoguer du matériel avec une API, déboguer l'audio sous Linux et travailler sur un dépôt partagé avec une équipe.</p>
+                    </div>
+                </dialog>
+            </article>
+            <article class="projet" data-nom="Cluster Proxmox et pfSense">
+                <div class="projet-image">
+                    <img src="media/projets/cluster-proxmox.svg" alt="Cluster Proxmox et pfSense">
+                </div>
+                <div class="projet-contenu">
+                    <p class="projet-type">Labos d'administration réseau · en binôme</p>
+                    <h3 class="projet-titre">Cluster Proxmox et pfSense</h3>
+                    <p class="projet-description">Mise en place d'une petite infrastructure virtualisée : deux nœuds Proxmox en cluster, un pare-feu pfSense, des VLAN, du stockage partagé et un Active Directory.</p>
+                    <ul class="etiquettes"><li>Proxmox</li><li>pfSense</li><li>VLAN</li><li>iSCSI</li><li>Active Directory</li></ul>
+                    <div class="projet-liens">
+                    <button class="bouton plein" onclick="OnPopup('popup-cluster')">En savoir plus</button>
+                    <a class="bouton" href="https://github.com/NSJ25/Admin-III"><img src="media/icones/github.svg" alt=""> Rapports</a>
+                    </div>
+                </div>
+                <dialog class="popup" id="popup-cluster">
+                    <div class="popup-entete">
+                        <h3>Cluster Proxmox et pfSense</h3>
+                        <button class="popup-fermer" onclick="OffPopup('popup-cluster')" aria-label="Fermer"><img src="media/icones/fermer.svg" alt=""></button>
+                    </div>
+                    <div class="popup-corps">
+                        <h4>Contexte</h4>
+                        <p>Labos du cours d'administration des réseaux en Bac 3.</p>
+                        <h4>Ce que j'ai fait</h4>
+                        <p>Création du cluster, configuration des interfaces et des VLAN, stockage SAN partagé, migration à chaud d'une machine virtuelle, puis rédaction des rapports en français et en anglais.</p>
+                        <h4>Ce que j'ai appris</h4>
+                        <p>Lire une erreur réseau couche par couche, et documenter précisément ce que je fais.</p>
+                    </div>
+                </dialog>
+            </article>
+            <article class="projet" data-nom="Infrastructure avec Terraform et Docker">
+                <div class="projet-image">
+                    <img src="media/projets/terraform-docker.svg" alt="Infrastructure avec Terraform et Docker">
+                </div>
+                <div class="projet-contenu">
+                    <p class="projet-type">Projet de groupe · DevOps</p>
+                    <h3 class="projet-titre">Infrastructure avec Terraform et Docker</h3>
+                    <p class="projet-description">Déploiement automatique de plusieurs conteneurs, dont un site Nginx, décrit en code avec Terraform.</p>
+                    <ul class="etiquettes"><li>Terraform</li><li>Docker</li><li>Nginx</li><li>Infrastructure as Code</li></ul>
+                    <div class="projet-liens">
+                    <button class="bouton plein" onclick="OnPopup('popup-terraform')">En savoir plus</button>
+                    </div>
+                </div>
+                <dialog class="popup" id="popup-terraform">
+                    <div class="popup-entete">
+                        <h3>Infrastructure avec Terraform et Docker</h3>
+                        <button class="popup-fermer" onclick="OffPopup('popup-terraform')" aria-label="Fermer"><img src="media/icones/fermer.svg" alt=""></button>
+                    </div>
+                    <div class="popup-corps">
+                        <h4>Contexte</h4>
+                        <p>Projet de gestion de projet avancée : présenter un outil DevOps avec ses forces, ses faiblesses et une analyse de sécurité.</p>
+                        <h4>Ce que j'ai fait</h4>
+                        <p>Mise en place du laboratoire de démonstration et analyse de l'outil avec mon groupe.</p>
+                        <h4>Ce que j'ai appris</h4>
+                        <p>Décrire une infrastructure en code pour pouvoir la recréer à l'identique.</p>
+                    </div>
+                </dialog>
+            </article>
+            <article class="projet" data-nom="Analyse d'infrastructure e-commerce">
+                <div class="projet-image">
+                    <img src="media/projets/analyse-infra.svg" alt="Analyse d'infrastructure e-commerce">
+                </div>
+                <div class="projet-contenu">
+                    <p class="projet-type">Sécurité des réseaux</p>
+                    <h3 class="projet-titre">Analyse d'infrastructure e-commerce</h3>
+                    <p class="projet-description">Analyse complète de l'infrastructure d'une entreprise e-commerce fictive : architecture réseau, risques, continuité d'activité et supervision.</p>
+                    <ul class="etiquettes"><li>Docker Swarm</li><li>Prometheus</li><li>Grafana</li><li>Loki</li><li>nftables</li></ul>
+                    <div class="projet-liens">
+                    <button class="bouton plein" onclick="OnPopup('popup-analyse')">En savoir plus</button>
+                    </div>
+                </div>
+                <dialog class="popup" id="popup-analyse">
+                    <div class="popup-entete">
+                        <h3>Analyse d'infrastructure e-commerce</h3>
+                        <button class="popup-fermer" onclick="OffPopup('popup-analyse')" aria-label="Fermer"><img src="media/icones/fermer.svg" alt=""></button>
+                    </div>
+                    <div class="popup-corps">
+                        <h4>Contexte</h4>
+                        <p>Travaux pratiques du cours de sécurité des réseaux.</p>
+                        <h4>Ce que j'ai fait</h4>
+                        <p>Étude de l'architecture, analyse des risques, proposition de supervision et de règles de pare-feu.</p>
+                        <h4>Ce que j'ai appris</h4>
+                        <p>Regarder une infrastructure avec les yeux d'un attaquant et d'un administrateur.</p>
+                    </div>
+                </dialog>
+            </article>
+            <article class="projet" data-nom="GoldWin">
+                <div class="projet-image">
+                    <img src="media/projets/goldwin.svg" alt="GoldWin">
+                </div>
+                <div class="projet-contenu">
+                    <p class="projet-type">Projet de groupe · électronique</p>
+                    <h3 class="projet-titre">GoldWin</h3>
+                    <p class="projet-description">Une peluche tuteur qui parle : elle dit une phrase, l'utilisateur la traduit à voix haute, en anglais ou en français.</p>
+                    <ul class="etiquettes"><li>Raspberry Pi</li><li>Python</li><li>Reconnaissance vocale</li><li>Servo</li><li>Capteur PIR</li></ul>
+                    <div class="projet-liens">
+                    <button class="bouton plein" onclick="OnPopup('popup-goldwin')">En savoir plus</button>
+                    <a class="bouton" href="https://github.com/Isma0416/GoldWin"><img src="media/icones/github.svg" alt=""> Code</a>
+                    </div>
+                </div>
+                <dialog class="popup" id="popup-goldwin">
+                    <div class="popup-entete">
+                        <h3>GoldWin</h3>
+                        <button class="popup-fermer" onclick="OffPopup('popup-goldwin')" aria-label="Fermer"><img src="media/icones/fermer.svg" alt=""></button>
+                    </div>
+                    <div class="popup-corps">
+                        <h4>Contexte</h4>
+                        <p>Projet réalisé en équipe pour apprendre les langues en jouant.</p>
+                        <h4>Ce que j'ai fait</h4>
+                        <p>Câblage des capteurs et des LED, et participation au programme Python.</p>
+                        <h4>Ce que j'ai appris</h4>
+                        <p>Rendre un objet électronique simple et agréable à utiliser.</p>
+                    </div>
+                </dialog>
+            </article>
+            <article class="projet" data-nom="Le Tiroir">
+                <div class="projet-image">
+                    <img src="media/projets/le-tiroir.svg" alt="Le Tiroir">
+                </div>
+                <div class="projet-contenu">
+                    <p class="projet-type">Projet personnel</p>
+                    <h3 class="projet-titre">Le Tiroir</h3>
+                    <p class="projet-description">Un site local pour cataloguer mes composants électroniques, mes capteurs et mes microcontrôleurs, avec photos, codes et liste d'achats.</p>
+                    <ul class="etiquettes"><li>Python</li><li>Flask</li><li>SQLite</li><li>HTML</li><li>CSS</li></ul>
+                    <div class="projet-liens">
+                    <button class="bouton plein" onclick="OnPopup('popup-tiroir')">En savoir plus</button>
+                    </div>
+                </div>
+                <dialog class="popup" id="popup-tiroir">
+                    <div class="popup-entete">
+                        <h3>Le Tiroir</h3>
+                        <button class="popup-fermer" onclick="OffPopup('popup-tiroir')" aria-label="Fermer"><img src="media/icones/fermer.svg" alt=""></button>
+                    </div>
+                    <div class="popup-corps">
+                        <h4>Contexte</h4>
+                        <p>J'avais besoin de savoir ce que je possède avant d'acheter du matériel.</p>
+                        <h4>Ce que j'ai fait</h4>
+                        <p>Le site complet : base de données, pages Catalogue, Projets et Panier.</p>
+                        <h4>Ce que j'ai appris</h4>
+                        <p>Partir d'un vrai besoin et aller jusqu'au bout d'un outil que j'utilise.</p>
+                    </div>
+                </dialog>
+            </article>
+            <article class="projet" data-nom="Repair Café">
+                <div class="projet-image">
+                    <img src="media/projets/repair-cafe.svg" alt="Repair Café">
+                </div>
+                <div class="projet-contenu">
+                    <p class="projet-type">Bénévolat</p>
+                    <h3 class="projet-titre">Repair Café</h3>
+                    <p class="projet-description">Diagnostiquer et réparer des appareils avec les visiteurs, plutôt que de les jeter.</p>
+                    <ul class="etiquettes"><li>Diagnostic</li><li>Électronique</li><li>Réparation</li></ul>
+                    <div class="projet-liens">
+                    <button class="bouton plein" onclick="OnPopup('popup-repair')">En savoir plus</button>
+                    </div>
+                </div>
+                <dialog class="popup" id="popup-repair">
+                    <div class="popup-entete">
+                        <h3>Repair Café</h3>
+                        <button class="popup-fermer" onclick="OffPopup('popup-repair')" aria-label="Fermer"><img src="media/icones/fermer.svg" alt=""></button>
+                    </div>
+                    <div class="popup-corps">
+                        <h4>Contexte</h4>
+                        <p>Les Repair Cafés sont des ateliers où l'on répare ensemble des objets du quotidien.</p>
+                        <h4>Ce que j'ai fait</h4>
+                        <p>Chercher la panne avec la personne, réparer quand c'est possible et expliquer ce qui s'est passé.</p>
+                        <h4>Ce que j'ai appris</h4>
+                        <p>Expliquer simplement une panne technique à quelqu'un qui n'est pas du métier.</p>
+                    </div>
+                </dialog>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <span>© 2026 Jérémie Nsenda · Bac 3 Technologies de l'Informatique, EPHEC</span>
+        <a href="https://github.com/NSJ25">github.com/NSJ25</a>
+    </footer>
+</body>
+</html>

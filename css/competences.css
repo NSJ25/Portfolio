@@ -1,0 +1,17 @@
+/* =========================================================
+   Page Compétences (competences.html)
+   ========================================================= */
+
+.competences .case h3 {
+    margin-bottom: 16px;
+}
+
+.competences .etiquettes li {
+    font-size: 15px;
+}
+
+@media (max-width: 480px) {
+    .competences .etiquettes li {
+        font-size: 14px;
+    }
+}

@@ -3,30 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js"></script>
-    <title> Acceuil </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/commun.css">
+    <link rel="stylesheet" href="css/accueil.css">
+    <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+    <script src="js/commun.js"></script>
+    <script src="js/accueil.js"></script>
+    <title>Accueil · Jérémie Nsenda</title>
 </head>
-<body>
-    <header> 
-        <H1> Portfolio </H1>
-        <nav>
+<body onload="init();">
+    <header>
+        <h1><a href="index.html">JN</a></h1>
+        <button class="menu-bouton" id="menu-bouton" onclick="ouvrirMenu();" aria-label="Ouvrir le menu" aria-expanded="false"><img src="media/icones/menu.svg" alt=""></button>
+        <nav id="menu">
             <ul>
-                <li></li>
-                <li></li>
+                <li><a href="index.html" class="actif">Accueil</a></li>
+                <li><a href="activites.html">Activités</a></li>
+                <li><a href="competences.html">Compétences</a></li>
+                <li><a href="a-propos.html">À propos</a></li>
+                <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
+        <section class="duo">
+            <div>
+                <h2 class="accueil-nom">Jérémie<br>Nsenda</h2>
+                <div class="trait"></div>
+                <p class="slogan">Passionné par l'informatique sous toutes ses formes.</p>
+                <p class="intro">
+                    <span id="slt"></span>, je m'appelle Jérémie et je suis étudiant en Bac 3 Technologies de l'Informatique à l'EPHEC.
+                    J'aime comprendre comment les choses fonctionnent, les construire de A à Z et les expliquer simplement.
+                </p>
+                <div class="boutons">
+                    <a class="bouton plein" href="activites.html">Voir mes activités <img src="media/icones/fleche-droite.svg" alt=""></a>
+                    <a class="bouton" href="https://github.com/NSJ25"><img src="media/icones/github.svg" alt=""> GitHub</a>
+                </div>
+            </div>
+            <img src="media/illustrations/ordinateur.svg" alt="">
+        </section>
+
         <section>
-            <h2> Description </h2>
-            <p> <span id="slt"></span> et bienvenue sur mon site portfolio.</p>
+            <h2 class="sous-titre">Ce que je fais</h2>
+            <div class="grille">
+                <a class="case" href="competences.html">
+                    <img src="media/illustrations/reseau.svg" alt="">
+                    <h3>Réseaux &amp; systèmes</h3>
+                    <p>Virtualisation, pare-feu, VLAN, Active Directory.</p>
+                </a>
+                <a class="case" href="competences.html">
+                    <img src="media/illustrations/raspberry-pi.svg" alt="">
+                    <h3>Électronique &amp; IoT</h3>
+                    <p>Raspberry Pi, Arduino, ESP32, MicroPython.</p>
+                </a>
+                <a class="case" href="competences.html">
+                    <img src="media/illustrations/ordinateur.svg" alt="">
+                    <h3>Développement</h3>
+                    <p>Python, Flask, SQL, HTML, CSS et JavaScript.</p>
+                </a>
+            </div>
         </section>
     </main>
 
     <footer>
-        
+        <span>© 2026 Jérémie Nsenda · Bac 3 Technologies de l'Informatique, EPHEC</span>
+        <a href="https://github.com/NSJ25">github.com/NSJ25</a>
     </footer>
 </body>
 </html>

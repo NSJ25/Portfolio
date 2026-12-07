@@ -1,0 +1,582 @@
+/* =========================================================
+   Portfolio de Jérémie Nsenda — style noir et blanc
+   Titres : Archivo · Texte : Inter
+   ========================================================= */
+
+:root {
+    --noir: #111111;
+    --blanc: #ffffff;
+    --gris: #555555;
+    --gris-clair: #f2f2f2;
+    --trait: 1px solid #111111;
+    --largeur: 1180px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--noir);
+    background: var(--blanc) url("../media/fonds/grille.svg");
+}
+
+h1, h2, h3 {
+    font-family: "Archivo", sans-serif;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+a {
+    color: var(--noir);
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ---------- En-tête ---------- */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--blanc);
+    border-bottom: var(--trait);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px max(5vw, 16px);
+}
+
+header h1 {
+    font-size: 26px;
+}
+
+header h1 a {
+    text-decoration: none;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+}
+
+nav a:hover,
+nav a.actif {
+    border-bottom-color: var(--noir);
+}
+
+/* ---------- Mise en page générale ---------- */
+
+main {
+    max-width: var(--largeur);
+    margin: 0 auto;
+    padding: 0 max(5vw, 16px);
+}
+
+section {
+    padding: 64px 0;
+    border-bottom: var(--trait);
+}
+
+section:last-child {
+    border-bottom: none;
+}
+
+.titre-page {
+    font-size: clamp(44px, 7vw, 88px);
+    margin-bottom: 16px;
+}
+
+.sous-titre {
+    font-size: 30px;
+    margin-bottom: 24px;
+}
+
+.intro {
+    font-size: 20px;
+    max-width: 640px;
+    color: var(--gris);
+    margin: 0;
+}
+
+.trait {
+    width: 120px;
+    height: 3px;
+    background: var(--noir);
+    margin: 24px 0;
+}
+
+/* Deux colonnes : texte + illustration */
+.duo {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 48px;
+    align-items: center;
+}
+
+.duo img {
+    width: 100%;
+}
+
+/* ---------- Boutons ---------- */
+
+.bouton {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 24px;
+    font: 500 16px "Inter", sans-serif;
+    text-decoration: none;
+    border: var(--trait);
+    background: var(--blanc);
+    color: var(--noir);
+    cursor: pointer;
+}
+
+.bouton img {
+    width: 20px;
+}
+
+.bouton.plein {
+    background: var(--noir);
+    color: var(--blanc);
+}
+
+.bouton.plein img {
+    filter: invert(1);
+}
+
+.bouton:hover {
+    background: var(--gris-clair);
+}
+
+.bouton.plein:hover {
+    background: #333333;
+}
+
+.boutons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+/* ---------- Accueil ---------- */
+
+.accueil-nom {
+    font-size: clamp(64px, 11vw, 132px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+}
+
+.slogan {
+    font-size: 24px;
+    font-weight: 500;
+    margin: 0 0 12px;
+}
+
+/* Grille de cartes (accueil, compétences, à propos) */
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    border-top: var(--trait);
+    border-left: var(--trait);
+}
+
+.case {
+    border-right: var(--trait);
+    border-bottom: var(--trait);
+    padding: 28px;
+    background: var(--blanc);
+}
+
+.case h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.case p {
+    margin: 0;
+    color: var(--gris);
+}
+
+.case img {
+    height: 120px;
+    margin-bottom: 12px;
+}
+
+a.case {
+    text-decoration: none;
+    display: block;
+}
+
+a.case:hover {
+    background: var(--gris-clair);
+}
+
+/* Listes à puces simples */
+.liste {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.liste li {
+    margin-bottom: 6px;
+}
+
+/* Étiquettes (technologies, compétences) */
+.etiquettes {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+.etiquettes li {
+    border: var(--trait);
+    padding: 4px 12px;
+    font-size: 14px;
+    background: var(--blanc);
+}
+
+/* ---------- Activités : recherche ---------- */
+
+.recherche {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.recherche label {
+    display: block;
+    width: 100%;
+    font-weight: 500;
+}
+
+.recherche input {
+    flex: 1 1 320px;
+    min-height: 52px;
+    padding: 12px 16px;
+    font: 17px "Inter", sans-serif;
+    border: 2px solid var(--noir);
+    background: var(--blanc);
+}
+
+.recherche input:focus {
+    outline: 3px solid var(--noir);
+    outline-offset: 2px;
+}
+
+.compteur {
+    color: var(--gris);
+    margin-top: 12px;
+}
+
+/* ---------- Activités : la carte commune à toutes les activités ---------- */
+
+.activites {
+    display: grid;
+    gap: 32px;
+    padding: 48px 0 64px;
+}
+
+.activite {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    border: var(--trait);
+    background: var(--blanc);
+}
+
+.activite[hidden] {
+    display: none;
+}
+
+.activite-image {
+    border-right: var(--trait);
+    background: var(--blanc) url("../media/fonds/points.svg");
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.activite-image img {
+    width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+}
+
+.activite-contenu {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.activite-type {
+    font-size: 14px;
+    color: var(--gris);
+    margin: 0;
+}
+
+.activite-titre {
+    font-size: 32px;
+}
+
+.activite-description {
+    margin: 0;
+}
+
+.activite-liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto;
+}
+
+#aucune-activite {
+    border: var(--trait);
+    padding: 32px;
+    background: var(--blanc);
+}
+
+/* ---------- Pop-up (<dialog>) ---------- */
+
+.popup {
+    width: min(680px, calc(100vw - 32px));
+    max-height: calc(100vh - 64px);
+    border: 2px solid var(--noir);
+    padding: 0;
+    color: var(--noir);
+}
+
+.popup::backdrop {
+    background: rgba(17, 17, 17, 0.6);
+}
+
+.popup-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 28px;
+    border-bottom: var(--trait);
+}
+
+.popup-entete h3 {
+    font-size: 26px;
+}
+
+.popup-fermer {
+    width: 44px;
+    height: 44px;
+    border: var(--trait);
+    background: var(--blanc);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.popup-fermer img {
+    width: 20px;
+}
+
+.popup-corps {
+    padding: 24px 28px 28px;
+}
+
+.popup-corps h4 {
+    font-family: "Archivo", sans-serif;
+    font-size: 18px;
+    margin: 20px 0 6px;
+}
+
+.popup-corps h4:first-child {
+    margin-top: 0;
+}
+
+.popup-corps p {
+    margin: 0;
+}
+
+/* ---------- Contact ---------- */
+
+.contact-ligne {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: var(--trait);
+    font-size: 20px;
+}
+
+.contact-ligne img {
+    width: 32px;
+}
+
+.contact-ligne a {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Pied de page ---------- */
+
+footer {
+    border-top: var(--trait);
+    background: var(--blanc);
+    padding: 24px max(5vw, 16px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--gris);
+}
+
+/* ---------- Téléphone ---------- */
+
+@media (max-width: 760px) {
+    .duo,
+    .activite {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .activite-image {
+        border-right: none;
+        border-bottom: var(--trait);
+    }
+
+    .duo img {
+        max-width: 360px;
+    }
+
+    section {
+        padding: 44px 0;
+    }
+
+    .activite-contenu {
+        padding: 24px;
+    }
+}
+
+/* ---------- Activités : compteur des 60 heures ---------- */
+
+.heures {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 32px;
+    border: 2px solid var(--noir);
+    background: var(--blanc);
+    padding: 32px;
+    margin-top: 32px;
+}
+
+.heures img {
+    width: 120px;
+}
+
+.heures-nombre {
+    font-family: "Archivo", sans-serif;
+    font-weight: 900;
+    font-size: clamp(44px, 7vw, 72px);
+    line-height: 1;
+    margin: 0;
+}
+
+.heures-nombre small {
+    font-size: 0.45em;
+    color: var(--gris);
+}
+
+.barre {
+    height: 16px;
+    border: 2px solid var(--noir);
+    background: var(--blanc);
+    margin: 16px 0 8px;
+}
+
+.barre-remplie {
+    height: 100%;
+    width: 0;
+    background: var(--noir);
+    transition: width 0.8s ease;
+}
+
+.heures-note {
+    margin: 0;
+    font-size: 15px;
+    color: var(--gris);
+}
+
+/* Les heures affichées sur chaque carte (remplies par script.js) */
+.activite-heures {
+    align-self: flex-start;
+    margin: 0;
+    padding: 4px 12px;
+    font-weight: 600;
+    background: var(--noir);
+    color: var(--blanc);
+}
+
+.activite-heures.a-completer {
+    background: var(--blanc);
+    color: var(--noir);
+    border: 1px dashed var(--noir);
+    font-style: italic;
+}
+
+@media (max-width: 760px) {
+    .heures {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 24px;
+    }
+
+    .heures img {
+        width: 90px;
+    }
+}
+
+/* ---------- Photos : en noir et blanc, en couleur au survol ---------- */
+
+.photo {
+    filter: grayscale(1) contrast(1.05);
+    transition: filter 0.4s ease;
+}
+
+.photo:hover {
+    filter: none;
+}
+
+.popup-photo {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    border: var(--trait);
+}

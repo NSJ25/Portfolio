@@ -1,0 +1,474 @@
+/* =========================================================
+   Portfolio de Jérémie Nsenda — style commun à toutes les pages
+   Noir et blanc · Titres : Archivo · Texte : Inter
+   Chaque page charge ce fichier PUIS son propre fichier CSS.
+   ========================================================= */
+
+:root {
+    --noir: #111111;
+    --blanc: #ffffff;
+    --gris: #555555;
+    --gris-clair: #f2f2f2;
+    --trait: 1px solid #111111;
+    --largeur: 1180px;
+    --marge: max(5vw, 16px);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--noir);
+    background: var(--blanc) url("../media/fonds/grille.svg");
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: "Archivo", sans-serif;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0;
+    overflow-wrap: break-word;
+}
+
+a {
+    color: var(--noir);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ---------- En-tête et menu ---------- */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--blanc);
+    border-bottom: var(--trait);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px var(--marge);
+}
+
+header h1 {
+    font-size: 26px;
+}
+
+header h1 a {
+    text-decoration: none;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+}
+
+nav a:hover,
+nav a.actif {
+    border-bottom-color: var(--noir);
+}
+
+/* Bouton du menu : caché sur ordinateur, visible sur téléphone */
+.menu-bouton {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: var(--trait);
+    background: var(--blanc);
+    cursor: pointer;
+    place-items: center;
+    padding: 0;
+}
+
+.menu-bouton img {
+    width: 22px;
+}
+
+/* ---------- Mise en page générale ---------- */
+
+main {
+    max-width: var(--largeur);
+    margin: 0 auto;
+    padding: 0 var(--marge);
+}
+
+section {
+    padding: 64px 0;
+    border-bottom: var(--trait);
+}
+
+section:last-child {
+    border-bottom: none;
+}
+
+.titre-page {
+    font-size: clamp(40px, 7vw, 88px);
+    margin-bottom: 16px;
+}
+
+.sous-titre {
+    font-size: clamp(24px, 4vw, 30px);
+    margin-bottom: 24px;
+}
+
+.intro {
+    font-size: clamp(17px, 2.2vw, 20px);
+    max-width: 640px;
+    color: var(--gris);
+    margin: 0;
+}
+
+.slogan {
+    font-size: clamp(19px, 2.6vw, 24px);
+    font-weight: 500;
+    margin: 0 0 12px;
+}
+
+.trait {
+    width: 120px;
+    height: 3px;
+    background: var(--noir);
+    margin: 24px 0;
+}
+
+/* Deux colonnes : texte + illustration */
+.duo {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 48px;
+    align-items: center;
+}
+
+.duo > img {
+    width: 100%;
+}
+
+/* ---------- Boutons ---------- */
+
+.bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 24px;
+    font: 500 16px "Inter", sans-serif;
+    text-decoration: none;
+    border: var(--trait);
+    background: var(--blanc);
+    color: var(--noir);
+    cursor: pointer;
+}
+
+.bouton img {
+    width: 20px;
+}
+
+.bouton.plein {
+    background: var(--noir);
+    color: var(--blanc);
+}
+
+.bouton.plein img {
+    filter: invert(1);
+}
+
+.bouton:hover {
+    background: var(--gris-clair);
+}
+
+.bouton.plein:hover {
+    background: #333333;
+}
+
+.boutons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+/* ---------- Grille de cases (accueil, compétences, à propos) ---------- */
+
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    border-top: var(--trait);
+    border-left: var(--trait);
+}
+
+.case {
+    border-right: var(--trait);
+    border-bottom: var(--trait);
+    padding: 28px;
+    background: var(--blanc);
+}
+
+.case h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.case p {
+    margin: 0;
+    color: var(--gris);
+}
+
+.case img {
+    height: 120px;
+    margin-bottom: 12px;
+}
+
+a.case {
+    text-decoration: none;
+    display: block;
+}
+
+a.case:hover {
+    background: var(--gris-clair);
+}
+
+/* ---------- Listes ---------- */
+
+.liste {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.liste li {
+    margin-bottom: 6px;
+}
+
+.etiquettes {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+.etiquettes li {
+    border: var(--trait);
+    padding: 4px 12px;
+    font-size: 14px;
+    background: var(--blanc);
+}
+
+/* ---------- Pop-up (<dialog>) : OnPopup / OffPopup ---------- */
+
+.popup {
+    width: min(680px, calc(100vw - 32px));
+    max-height: calc(100vh - 64px);
+    border: 2px solid var(--noir);
+    padding: 0;
+    color: var(--noir);
+}
+
+.popup::backdrop {
+    background: rgba(17, 17, 17, 0.6);
+}
+
+.popup-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 28px;
+    border-bottom: var(--trait);
+}
+
+.popup-entete h3 {
+    font-size: clamp(20px, 4vw, 26px);
+}
+
+.popup-fermer {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: var(--trait);
+    background: var(--blanc);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.popup-fermer img {
+    width: 20px;
+}
+
+.popup-corps {
+    padding: 24px 28px 28px;
+}
+
+.popup-corps h4 {
+    font-family: "Archivo", sans-serif;
+    font-size: 18px;
+    margin: 20px 0 6px;
+}
+
+.popup-corps h4:first-child {
+    margin-top: 0;
+}
+
+.popup-corps p {
+    margin: 0;
+}
+
+/* ---------- Photos : noir et blanc, en couleur au survol ---------- */
+
+.photo {
+    filter: grayscale(1) contrast(1.05);
+    transition: filter 0.4s ease;
+}
+
+.photo:hover {
+    filter: none;
+}
+
+/* ---------- Pied de page ---------- */
+
+footer {
+    border-top: var(--trait);
+    background: var(--blanc);
+    padding: 24px var(--marge);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--gris);
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+/* Tablette */
+@media (max-width: 1024px) {
+    .duo {
+        gap: 32px;
+    }
+
+    section {
+        padding: 52px 0;
+    }
+}
+
+/* Téléphone */
+@media (max-width: 760px) {
+    header {
+        padding: 12px var(--marge);
+    }
+
+    .menu-bouton {
+        display: grid;
+    }
+
+    /* Le menu est fermé par défaut et s'ouvre avec ouvrirMenu() */
+    nav {
+        display: none;
+        width: 100%;
+    }
+
+    nav.ouvert {
+        display: block;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 0;
+        border-top: var(--trait);
+        margin-top: 8px;
+    }
+
+    nav li {
+        border-bottom: var(--trait);
+    }
+
+    nav a {
+        display: block;
+        padding: 14px 0;
+        border-bottom: none;
+    }
+
+    nav a.actif {
+        font-weight: 700;
+    }
+
+    nav a.actif::before {
+        content: "→ ";
+    }
+
+    .duo {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .duo > img {
+        max-width: 320px;
+        justify-self: center;
+    }
+
+    section {
+        padding: 40px 0;
+    }
+
+    .case {
+        padding: 22px;
+    }
+
+    .popup-entete {
+        padding: 16px 20px;
+    }
+
+    .popup-corps {
+        padding: 20px;
+    }
+}
+
+/* Petit téléphone */
+@media (max-width: 480px) {
+    body {
+        font-size: 16px;
+    }
+
+    .boutons .bouton {
+        width: 100%;
+    }
+
+    .popup {
+        width: calc(100vw - 16px);
+        max-height: calc(100vh - 32px);
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}

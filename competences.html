@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/commun.css">
+    <link rel="stylesheet" href="css/competences.css">
+    <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+    <script src="js/commun.js"></script>
+    <script src="js/competences.js"></script>
+    <title>Compétences · Jérémie Nsenda</title>
+</head>
+<body onload="init();">
+    <header>
+        <h1><a href="index.html">JN</a></h1>
+        <button class="menu-bouton" id="menu-bouton" onclick="ouvrirMenu();" aria-label="Ouvrir le menu" aria-expanded="false"><img src="media/icones/menu.svg" alt=""></button>
+        <nav id="menu">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="activites.html">Activités</a></li>
+                <li><a href="competences.html" class="actif">Compétences</a></li>
+                <li><a href="a-propos.html">À propos</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="duo">
+            <div>
+                <h2 class="titre-page">Compétences</h2>
+                <p class="intro">Ce que je sais faire, appris en cours, pendant mes activités ou par moi-même : <span id="nb-competences">0</span> compétences.</p>
+            </div>
+            <img src="media/illustrations/puce.svg" alt="">
+        </section>
+
+        <section class="competences">
+            <div class="grille">
+                <div class="case">
+                    <h3>Réseaux &amp; systèmes</h3>
+                    <ul class="etiquettes"><li>Proxmox</li><li>pfSense</li><li>VLAN</li><li>Active Directory</li><li>Linux</li><li>Windows Server</li></ul>
+                </div>
+                <div class="case">
+                    <h3>DevOps</h3>
+                    <ul class="etiquettes"><li>Docker</li><li>Terraform</li><li>Git</li><li>GitHub</li></ul>
+                </div>
+                <div class="case">
+                    <h3>Développement</h3>
+                    <ul class="etiquettes"><li>Python</li><li>Flask</li><li>SQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                </div>
+                <div class="case">
+                    <h3>Électronique &amp; IoT</h3>
+                    <ul class="etiquettes"><li>Raspberry Pi</li><li>Arduino</li><li>ESP32</li><li>MicroPython</li><li>C++</li><li>I2C / I2S</li></ul>
+                </div>
+                <div class="case">
+                    <h3>Humaines</h3>
+                    <ul class="etiquettes"><li>Travailler sous pression</li><li>Apprendre vite</li><li>Travail en équipe</li><li>Communication</li></ul>
+                </div>
+                <div class="case">
+                    <h3>Langues</h3>
+                    <ul class="etiquettes"><li>Français</li><li>Anglais</li></ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>© 2026 Jérémie Nsenda · Bac 3 Technologies de l'Informatique, EPHEC</span>
+        <a href="https://github.com/NSJ25">github.com/NSJ25</a>
+    </footer>
+</body>
+</html>

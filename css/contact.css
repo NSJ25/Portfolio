@@ -1,0 +1,28 @@
+/* =========================================================
+   Page Contact (contact.html)
+   ========================================================= */
+
+.contact-ligne {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: var(--trait);
+    font-size: clamp(17px, 2.4vw, 20px);
+}
+
+.contact-ligne img {
+    width: 32px;
+}
+
+.contact-ligne a {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+    .contact-ligne .bouton {
+        width: 100%;
+    }
+}
